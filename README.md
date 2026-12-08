@@ -1,32 +1,61 @@
-# CS2-ESP.XYZ Offsets and Web Radar Asset Backup
+# CS2-ESP Offsets and Web Radar Assets
 
-This repository supports [CS2-ESP](https://cs2-esp.xyz/) by providing the offset data and backup assets used by its desktop overlay and browser-based radar.
+This repository provides the maintained offset data and backup Web Radar assets used by [CS2-ESP](https://cs2-esp.xyz/). It is a public infrastructure repository, not the source code for the CS2-ESP launcher, desktop overlay, backend, or hosted radar service.
 
-It is an infrastructure repository rather than a standalone application. The files stored here may be updated or replaced as Counter-Strike 2 changes, and they are intended to be consumed by the CS2-ESP launcher and related services.
+## What is maintained here
 
-## What this repository supports
+- Counter-Strike 2 offset data consumed by the desktop application
+- Backup map and interface assets used by the browser-based radar
+- Automated update output and resource status information
+- Recovery resources used when a primary asset source is unavailable
 
-- Offset data required by the external CS2 overlay
-- Backup assets used by the Web Radar interface
-- Recovery of required resources when a primary asset source is unavailable
-- Compatibility maintenance following relevant Counter-Strike 2 updates
+The public files may change when Counter-Strike 2 updates or when the consuming applications require a different format. Consumers should treat the published resources as versioned operational data rather than a permanent third-party API.
 
-## CS2 Web Radar
+## How the repository fits into CS2-ESP
 
-Web Radar is the browser-based companion to the desktop overlay. It displays live player positions, loadouts, bomb location, and bomb timing information in a browser. The radar can run at the same time as the desktop ESP, so using one does not require disabling the other.
+```mermaid
+flowchart LR
+    A[Counter-Strike 2 update] --> B[Offset and asset maintenance]
+    B --> C[This repository]
+    C --> D[CS2-ESP launcher]
+    C --> E[Web Radar asset fallback]
+    D --> F[Desktop ESP overlay]
+    E --> G[Browser-based Web Radar]
+```
 
-Read the [CS2 Web Radar overview](https://cs2-esp.xyz/web-radar) for an explanation of the browser view and how it works with the desktop overlay.
+The desktop overlay and Web Radar can run together during the same session. The overlay keeps selected information on the Windows display, while the radar provides a separate browser view for another monitor, phone, or tablet.
 
-## Setup and usage
+- See the [CS2 Web Radar overview](https://cs2-esp.xyz/web-radar) for screenshots and an explanation of the browser view.
+- Follow the [CS2-ESP setup documentation](https://cs2-esp.xyz/documentation) for installation, configuration, Web Radar setup, and troubleshooting.
+- Visit the [official CS2-ESP website](https://cs2-esp.xyz/) for current product information and access options.
 
-This repository does not contain the public setup instructions for the launcher. Installation, menu controls, Web Radar setup, configuration details, and troubleshooting steps are maintained in the official [CS2-ESP documentation](https://cs2-esp.xyz/documentation).
+## Repository layout
 
-## Availability
+| Path | Purpose |
+| --- | --- |
+| `offsets/` | Maintained game-offset output consumed by compatible CS2-ESP builds |
+| `webradar/` | Backup map and interface resources for the Web Radar |
+| `.github/` | Automated maintenance workflows and repository templates |
+| `CHANGELOG.md` | Human-readable notes for meaningful resource or format changes |
+| `SECURITY.md` | Private reporting instructions for security-sensitive problems |
 
-Because this repository acts as a live resource source and backup, file names, formats, and contents may change without notice. Avoid building third-party dependencies around individual files unless you control the integration and can accommodate future changes.
+Exact file names inside the resource directories may change. Check the current directory contents and update history before depending on a particular path.
 
-## Important notice
+## Update behavior
 
-CS2-ESP is third-party software and is not affiliated with or endorsed by Valve Corporation. Use of third-party game software can carry account and enforcement risk. No compatibility or account-safety guarantee is implied by the availability of files in this repository.
+Offset updates may be published automatically after relevant Counter-Strike 2 changes. Web Radar assets are updated when maps or resource requirements change. An automated commit confirms that files changed; it does not, by itself, promise compatibility with every application or game build.
 
-For product information, current features, and access options, visit the [official CS2-ESP website](https://cs2-esp.xyz/).
+For meaningful format or integration changes, review [CHANGELOG.md](CHANGELOG.md) and the repository's Releases page.
+
+## Issues and contributions
+
+Use the issue templates for reproducible problems involving missing, stale, or malformed public resources. Do not post license keys, account details, private session links, executable files, or other sensitive information in a public issue.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. Security-sensitive reports should follow [SECURITY.md](SECURITY.md).
+
+## Scope and affiliation
+
+This repository intentionally does not publish the proprietary CS2-ESP application source. Public availability of the resource files does not grant access to the launcher, overlay, backend, or hosted services.
+
+CS2-ESP is third-party software and is not affiliated with or endorsed by Valve Corporation. Counter-Strike and related marks belong to their respective owners. Use of third-party game software can carry account and enforcement risk; no account-safety or uninterrupted-compatibility guarantee is implied by these files.
+
