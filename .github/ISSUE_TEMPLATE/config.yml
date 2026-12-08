@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: CS2-ESP setup documentation
+    url: https://cs2-esp.xyz/documentation
+    about: Installation, configuration, Web Radar setup, and troubleshooting.
+  - name: CS2 Web Radar overview
+    url: https://cs2-esp.xyz/web-radar
+    about: Learn what the browser radar displays and how it works with the desktop overlay.
+

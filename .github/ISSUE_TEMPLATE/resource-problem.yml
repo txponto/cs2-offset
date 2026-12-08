@@ -1,0 +1,51 @@
+name: Public resource problem
+description: Report a missing, stale, or malformed offset or Web Radar resource.
+title: "[Resource]: "
+labels:
+  - resource-report
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include license keys, account information, private radar links, or other sensitive data. Security-sensitive problems must be reported using SECURITY.md.
+  - type: dropdown
+    id: resource_type
+    attributes:
+      label: Resource type
+      options:
+        - Offset data
+        - Web Radar asset
+        - Repository status or automation output
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Affected path
+      description: Enter the exact repository path when available.
+      placeholder: offsets/example.json
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Describe the observed result and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction details
+      description: Include the relevant CS2 update or resource version, without private information.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed license keys, account data, private links, and other sensitive information.
+          required: true
+
